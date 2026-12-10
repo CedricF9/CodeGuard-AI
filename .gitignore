@@ -1,0 +1,28 @@
+# API credentials
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+
+# IntelliJ settings
+.idea/
+
+# Python cache
+__pycache__/
+.pytest_cache/
+*.pyc
+
+# Local database
+*.db
+*.db-wal
+*.db-shm
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+*.iml
+findings_display.zip

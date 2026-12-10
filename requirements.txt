@@ -1,0 +1,10 @@
+
+streamlit
+pylint
+openai
+python-dotenv
+pytest
+pandas
+plotly
+streamlit-ace
+reportlab

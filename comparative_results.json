@@ -1,0 +1,921 @@
+[
+    {
+        "Program": "01_undefined_variable.py",
+        "Expected Bug": "Undefined variable",
+        "Analysis Mode": "Static",
+        "Status": "Completed",
+        "Processing Time": 0.6072,
+        "Total Findings": 4,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "type": "convention",
+                "module": "submitted_code",
+                "obj": "",
+                "line": 1,
+                "column": 0,
+                "endLine": null,
+                "endColumn": null,
+                "path": "submitted_code.py",
+                "symbol": "missing-module-docstring",
+                "message": "Missing module docstring",
+                "message-id": "C0114"
+            },
+            {
+                "type": "convention",
+                "module": "submitted_code",
+                "obj": "total",
+                "line": 1,
+                "column": 0,
+                "endLine": 1,
+                "endColumn": 9,
+                "path": "submitted_code.py",
+                "symbol": "missing-function-docstring",
+                "message": "Missing function or method docstring",
+                "message-id": "C0116"
+            },
+            {
+                "type": "error",
+                "module": "submitted_code",
+                "obj": "total",
+                "line": 2,
+                "column": 19,
+                "endLine": 2,
+                "endColumn": 24,
+                "path": "submitted_code.py",
+                "symbol": "undefined-variable",
+                "message": "Undefined variable 'count'",
+                "message-id": "E0602"
+            },
+            {
+                "type": "warning",
+                "module": "submitted_code",
+                "obj": "total",
+                "line": 1,
+                "column": 17,
+                "endLine": 1,
+                "endColumn": 25,
+                "path": "submitted_code.py",
+                "symbol": "unused-argument",
+                "message": "Unused argument 'quantity'",
+                "message-id": "W0613"
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "01_undefined_variable.py",
+        "Expected Bug": "Undefined variable",
+        "Analysis Mode": "AI",
+        "Status": "Completed",
+        "Processing Time": 1.2761,
+        "Total Findings": 1,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "line": 2,
+                "type": "Runtime Error",
+                "severity": "High",
+                "message": "NameError: name 'count' is not defined",
+                "explanation": "The function parameter is named 'quantity' but the return statement references 'count', which does not exist in the local scope, causing a NameError at runtime.",
+                "suggestion": "Replace 'count' with 'quantity' in the return statement: `return price * quantity`."
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "01_undefined_variable.py",
+        "Expected Bug": "Undefined variable",
+        "Analysis Mode": "Hybrid",
+        "Status": "Completed",
+        "Processing Time": 1.2994,
+        "Total Findings": 5,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "convention",
+                "severity": "CONVENTION",
+                "message": "Missing module docstring",
+                "explanation": "Missing module docstring",
+                "suggestion": "Review Pylint warning: missing-module-docstring"
+            },
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "convention",
+                "severity": "CONVENTION",
+                "message": "Missing function or method docstring",
+                "explanation": "Missing function or method docstring",
+                "suggestion": "Review Pylint warning: missing-function-docstring"
+            },
+            {
+                "source": "Pylint",
+                "line": 2,
+                "type": "error",
+                "severity": "ERROR",
+                "message": "Undefined variable 'count'",
+                "explanation": "Undefined variable 'count'",
+                "suggestion": "Review Pylint warning: undefined-variable"
+            },
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "warning",
+                "severity": "WARNING",
+                "message": "Unused argument 'quantity'",
+                "explanation": "Unused argument 'quantity'",
+                "suggestion": "Review Pylint warning: unused-argument"
+            },
+            {
+                "source": "AI",
+                "line": 2,
+                "type": "Runtime Error",
+                "severity": "High",
+                "message": "Undefined variable 'count' used in expression",
+                "explanation": "The function references 'count' which is not defined in the scope, causing a NameError when the function is called",
+                "suggestion": "Replace 'count' with the correct parameter name 'quantity'"
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "02_syntax_error.py",
+        "Expected Bug": "Syntax error",
+        "Analysis Mode": "Static",
+        "Status": "Completed",
+        "Processing Time": 0.4837,
+        "Total Findings": 1,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "type": "error",
+                "module": "submitted_code",
+                "obj": "",
+                "line": 1,
+                "column": 16,
+                "endLine": null,
+                "endColumn": null,
+                "path": "submitted_code.py",
+                "symbol": "syntax-error",
+                "message": "Parsing failed: 'expected ':' (submitted_code, line 1)'",
+                "message-id": "E0001"
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "02_syntax_error.py",
+        "Expected Bug": "Syntax error",
+        "Analysis Mode": "AI",
+        "Status": "Completed",
+        "Processing Time": 0.8505,
+        "Total Findings": 1,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "line": 1,
+                "type": "Syntax Error",
+                "severity": "High",
+                "message": "Missing colon after function definition",
+                "explanation": "Python requires a colon at the end of the function header to denote the start of the function body. Without it, the parser raises a syntax error.",
+                "suggestion": "Add a colon after the parameter list: `def greet(name):`"
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "02_syntax_error.py",
+        "Expected Bug": "Syntax error",
+        "Analysis Mode": "Hybrid",
+        "Status": "Completed",
+        "Processing Time": 1.2012,
+        "Total Findings": 2,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "error",
+                "severity": "ERROR",
+                "message": "Parsing failed: 'expected ':' (submitted_code, line 1)'",
+                "explanation": "Parsing failed: 'expected ':' (submitted_code, line 1)'",
+                "suggestion": "Review Pylint warning: syntax-error"
+            },
+            {
+                "source": "AI",
+                "line": 1,
+                "type": "Syntax Error",
+                "severity": "High",
+                "message": "Missing colon after function definition",
+                "explanation": "The function definition line 'def greet(name)' lacks a trailing colon, which is required by Python syntax to start the function body. Without it, the code cannot be parsed.",
+                "suggestion": "Add a colon at the end of the line: 'def greet(name):'"
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "03_division_by_zero.py",
+        "Expected Bug": "Division by zero",
+        "Analysis Mode": "Static",
+        "Status": "Completed",
+        "Processing Time": 0.5321,
+        "Total Findings": 2,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "type": "convention",
+                "module": "submitted_code",
+                "obj": "",
+                "line": 1,
+                "column": 0,
+                "endLine": null,
+                "endColumn": null,
+                "path": "submitted_code.py",
+                "symbol": "missing-module-docstring",
+                "message": "Missing module docstring",
+                "message-id": "C0114"
+            },
+            {
+                "type": "convention",
+                "module": "submitted_code",
+                "obj": "average",
+                "line": 1,
+                "column": 0,
+                "endLine": 1,
+                "endColumn": 11,
+                "path": "submitted_code.py",
+                "symbol": "missing-function-docstring",
+                "message": "Missing function or method docstring",
+                "message-id": "C0116"
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "03_division_by_zero.py",
+        "Expected Bug": "Division by zero",
+        "Analysis Mode": "AI",
+        "Status": "Completed",
+        "Processing Time": 1.2754,
+        "Total Findings": 1,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "line": 2,
+                "type": "Runtime Error",
+                "severity": "High",
+                "message": "Division by zero when computing average of an empty sequence.",
+                "explanation": "The function does not handle the case where the input list is empty; len(numbers) is 0, causing a ZeroDivisionError.",
+                "suggestion": "Check if the list is empty before dividing, e.g., return None or raise a ValueError with a clear message."
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "03_division_by_zero.py",
+        "Expected Bug": "Division by zero",
+        "Analysis Mode": "Hybrid",
+        "Status": "Completed",
+        "Processing Time": 1.408,
+        "Total Findings": 3,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "convention",
+                "severity": "CONVENTION",
+                "message": "Missing module docstring",
+                "explanation": "Missing module docstring",
+                "suggestion": "Review Pylint warning: missing-module-docstring"
+            },
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "convention",
+                "severity": "CONVENTION",
+                "message": "Missing function or method docstring",
+                "explanation": "Missing function or method docstring",
+                "suggestion": "Review Pylint warning: missing-function-docstring"
+            },
+            {
+                "source": "AI",
+                "line": 2,
+                "type": "Runtime Error",
+                "severity": "High",
+                "message": "Division by zero when calling average with an empty list.",
+                "explanation": "The function computes sum(numbers) / len(numbers). If numbers is empty, len(numbers) is 0, causing a ZeroDivisionError at runtime.",
+                "suggestion": "Add a check for an empty list before performing the division, e.g., return 0 or raise a ValueError with a clear message."
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "04_incorrect_discount.py",
+        "Expected Bug": "Incorrect discount calculation",
+        "Analysis Mode": "Static",
+        "Status": "Completed",
+        "Processing Time": 0.5367,
+        "Total Findings": 1,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "type": "convention",
+                "module": "submitted_code",
+                "obj": "",
+                "line": 1,
+                "column": 0,
+                "endLine": null,
+                "endColumn": null,
+                "path": "submitted_code.py",
+                "symbol": "missing-module-docstring",
+                "message": "Missing module docstring",
+                "message-id": "C0114"
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "04_incorrect_discount.py",
+        "Expected Bug": "Incorrect discount calculation",
+        "Analysis Mode": "AI",
+        "Status": "Completed",
+        "Processing Time": 0.8941,
+        "Total Findings": 1,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "line": 3,
+                "type": "Logic Error",
+                "severity": "High",
+                "message": "Discount calculation uses addition instead of subtraction",
+                "explanation": "The function is documented to return the price reduced by the discount rate, but it adds price * rate to the original price, resulting in a higher price rather than a discounted one.",
+                "suggestion": "Change the return statement to `return price - price * rate` (or `return price * (1 - rate)`), which correctly applies the discount."
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "04_incorrect_discount.py",
+        "Expected Bug": "Incorrect discount calculation",
+        "Analysis Mode": "Hybrid",
+        "Status": "Completed",
+        "Processing Time": 1.3923,
+        "Total Findings": 2,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "convention",
+                "severity": "CONVENTION",
+                "message": "Missing module docstring",
+                "explanation": "Missing module docstring",
+                "suggestion": "Review Pylint warning: missing-module-docstring"
+            },
+            {
+                "source": "AI",
+                "line": 3,
+                "type": "Logic Error",
+                "severity": "Medium",
+                "message": "Discount calculation adds instead of subtracting the discount amount",
+                "explanation": "The function returns price + price * rate, which increases the price. To apply a discount the price should be reduced by the discount amount, i.e., price - price * rate or price * (1 - rate).",
+                "suggestion": "Change the return statement to `return price - price * rate` or `return price * (1 - rate)`."
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "05_index_error.py",
+        "Expected Bug": "Invalid list index",
+        "Analysis Mode": "Static",
+        "Status": "Completed",
+        "Processing Time": 0.5244,
+        "Total Findings": 2,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "type": "convention",
+                "module": "submitted_code",
+                "obj": "",
+                "line": 1,
+                "column": 0,
+                "endLine": null,
+                "endColumn": null,
+                "path": "submitted_code.py",
+                "symbol": "missing-module-docstring",
+                "message": "Missing module docstring",
+                "message-id": "C0114"
+            },
+            {
+                "type": "convention",
+                "module": "submitted_code",
+                "obj": "first_item",
+                "line": 1,
+                "column": 0,
+                "endLine": 1,
+                "endColumn": 14,
+                "path": "submitted_code.py",
+                "symbol": "missing-function-docstring",
+                "message": "Missing function or method docstring",
+                "message-id": "C0116"
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "05_index_error.py",
+        "Expected Bug": "Invalid list index",
+        "Analysis Mode": "AI",
+        "Status": "Completed",
+        "Processing Time": 0.9456,
+        "Total Findings": 1,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "line": 2,
+                "type": "Runtime Error",
+                "severity": "High",
+                "message": "IndexError when accessing items[0] on an empty list",
+                "explanation": "The function assumes 'items' has at least one element and directly accesses the first element. If an empty list is passed, Python raises an IndexError, causing the program to crash.",
+                "suggestion": "Add a check for an empty list before accessing the element, e.g., if not items: raise ValueError('Empty list') or return a default value such as None."
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "05_index_error.py",
+        "Expected Bug": "Invalid list index",
+        "Analysis Mode": "Hybrid",
+        "Status": "Completed",
+        "Processing Time": 2.0039,
+        "Total Findings": 3,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "convention",
+                "severity": "CONVENTION",
+                "message": "Missing module docstring",
+                "explanation": "Missing module docstring",
+                "suggestion": "Review Pylint warning: missing-module-docstring"
+            },
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "convention",
+                "severity": "CONVENTION",
+                "message": "Missing function or method docstring",
+                "explanation": "Missing function or method docstring",
+                "suggestion": "Review Pylint warning: missing-function-docstring"
+            },
+            {
+                "source": "AI",
+                "line": 4,
+                "type": "Runtime Error",
+                "severity": "High",
+                "message": "IndexError: list index out of range when calling first_item with an empty list",
+                "explanation": "The function first_item accesses items[0] without verifying that the list contains any elements. When an empty list is passed, Python raises an IndexError at runtime.",
+                "suggestion": "Validate that the list is non\u2011empty before accessing the first element, e.g.,\n\n```python\ndef first_item(items):\n    if not items:\n        raise ValueError(\"'items' must contain at least one element\")\n    return items[0]\n```"
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "06_type_error.py",
+        "Expected Bug": "Incompatible data types",
+        "Analysis Mode": "Static",
+        "Status": "Completed",
+        "Processing Time": 0.6114,
+        "Total Findings": 2,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "type": "convention",
+                "module": "submitted_code",
+                "obj": "",
+                "line": 1,
+                "column": 0,
+                "endLine": null,
+                "endColumn": null,
+                "path": "submitted_code.py",
+                "symbol": "missing-module-docstring",
+                "message": "Missing module docstring",
+                "message-id": "C0114"
+            },
+            {
+                "type": "convention",
+                "module": "submitted_code",
+                "obj": "add_tax",
+                "line": 1,
+                "column": 0,
+                "endLine": 1,
+                "endColumn": 11,
+                "path": "submitted_code.py",
+                "symbol": "missing-function-docstring",
+                "message": "Missing function or method docstring",
+                "message-id": "C0116"
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "06_type_error.py",
+        "Expected Bug": "Incompatible data types",
+        "Analysis Mode": "AI",
+        "Status": "Completed",
+        "Processing Time": 1.5465,
+        "Total Findings": 2,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "line": 2,
+                "type": "Runtime Error",
+                "severity": "High",
+                "message": "TypeError caused by adding an integer (price) to a string (\"5\").",
+                "explanation": "In Python, the '+' operator cannot concatenate an int with a str. When add_tax(10) is called, Python attempts to evaluate 10 + \"5\", which raises a TypeError and aborts execution.",
+                "suggestion": "Convert both operands to the same type. For numeric addition use `price + 5` (or `price + 0.05 * price` if the intention is to add 5%). For string concatenation use `str(price) + \"5\"`."
+            },
+            {
+                "line": 4,
+                "type": "Logic Error",
+                "severity": "Medium",
+                "message": "The function returns a string instead of a numeric value, which may be unintended for a tax\u2011calculation function.",
+                "explanation": "If the goal is to compute a price with tax, the result should remain a number so further arithmetic can be performed. Returning a string limits further processing and can cause downstream errors.",
+                "suggestion": "Return a numeric result, e.g., `return price + 5` or `return price * 1.05` depending on the desired tax calculation."
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "06_type_error.py",
+        "Expected Bug": "Incompatible data types",
+        "Analysis Mode": "Hybrid",
+        "Status": "Completed",
+        "Processing Time": 1.725,
+        "Total Findings": 3,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "convention",
+                "severity": "CONVENTION",
+                "message": "Missing module docstring",
+                "explanation": "Missing module docstring",
+                "suggestion": "Review Pylint warning: missing-module-docstring"
+            },
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "convention",
+                "severity": "CONVENTION",
+                "message": "Missing function or method docstring",
+                "explanation": "Missing function or method docstring",
+                "suggestion": "Review Pylint warning: missing-function-docstring"
+            },
+            {
+                "source": "AI",
+                "line": 2,
+                "type": "Runtime Error",
+                "severity": "High",
+                "message": "Attempting to add an integer (price) to a string (\"5\") causes a TypeError.",
+                "explanation": "The '+' operator requires both operands to be of compatible types. Here, `price` is expected to be a numeric type, but the code concatenates it with a string literal, which is invalid in Python and results in an exception at runtime.",
+                "suggestion": "Convert the tax amount to a numeric type and perform arithmetic, e.g., `return price + 5` for a fixed amount, or `return price * 1.05` for a 5% tax."
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "07_unsafe_eval.py",
+        "Expected Bug": "Unsafe eval usage",
+        "Analysis Mode": "Static",
+        "Status": "Completed",
+        "Processing Time": 0.562,
+        "Total Findings": 3,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "type": "convention",
+                "module": "submitted_code",
+                "obj": "",
+                "line": 1,
+                "column": 0,
+                "endLine": null,
+                "endColumn": null,
+                "path": "submitted_code.py",
+                "symbol": "missing-module-docstring",
+                "message": "Missing module docstring",
+                "message-id": "C0114"
+            },
+            {
+                "type": "convention",
+                "module": "submitted_code",
+                "obj": "calculate",
+                "line": 1,
+                "column": 0,
+                "endLine": 1,
+                "endColumn": 13,
+                "path": "submitted_code.py",
+                "symbol": "missing-function-docstring",
+                "message": "Missing function or method docstring",
+                "message-id": "C0116"
+            },
+            {
+                "type": "warning",
+                "module": "submitted_code",
+                "obj": "calculate",
+                "line": 2,
+                "column": 11,
+                "endLine": 2,
+                "endColumn": 27,
+                "path": "submitted_code.py",
+                "symbol": "eval-used",
+                "message": "Use of eval",
+                "message-id": "W0123"
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "07_unsafe_eval.py",
+        "Expected Bug": "Unsafe eval usage",
+        "Analysis Mode": "AI",
+        "Status": "Completed",
+        "Processing Time": 1.0736,
+        "Total Findings": 1,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "line": 2,
+                "type": "Security Vulnerability",
+                "severity": "High",
+                "message": "Use of eval on untrusted input allows arbitrary code execution",
+                "explanation": "The calculate function directly passes the user-provided string to eval, which can execute any Python code, not just arithmetic expressions. An attacker could supply malicious code that reads files, modifies data, or performs other harmful actions.",
+                "suggestion": "Replace eval with a safe parser such as ast.literal_eval for literal expressions, or implement a dedicated expression evaluator that only supports the required operations."
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "07_unsafe_eval.py",
+        "Expected Bug": "Unsafe eval usage",
+        "Analysis Mode": "Hybrid",
+        "Status": "Completed",
+        "Processing Time": 2.3406,
+        "Total Findings": 5,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "convention",
+                "severity": "CONVENTION",
+                "message": "Missing module docstring",
+                "explanation": "Missing module docstring",
+                "suggestion": "Review Pylint warning: missing-module-docstring"
+            },
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "convention",
+                "severity": "CONVENTION",
+                "message": "Missing function or method docstring",
+                "explanation": "Missing function or method docstring",
+                "suggestion": "Review Pylint warning: missing-function-docstring"
+            },
+            {
+                "source": "Pylint",
+                "line": 2,
+                "type": "warning",
+                "severity": "WARNING",
+                "message": "Use of eval",
+                "explanation": "Use of eval",
+                "suggestion": "Review Pylint warning: eval-used"
+            },
+            {
+                "source": "AI",
+                "line": 2,
+                "type": "Security Vulnerability",
+                "severity": "High",
+                "message": "The code uses eval on raw user input, which can execute arbitrary code.",
+                "explanation": "eval will evaluate any Python code supplied by the user. An attacker can provide malicious code (e.g., __import__('os').system('rm -rf /')) that will be executed with the same privileges as the script, leading to a severe security breach.",
+                "suggestion": "Replace eval with a safe expression parser such as ast.literal_eval for literals, or implement a custom arithmetic expression evaluator that only supports the intended operations."
+            },
+            {
+                "source": "AI",
+                "line": 4,
+                "type": "Runtime Error",
+                "severity": "Medium",
+                "message": "Invalid or malformed user input can cause eval to raise exceptions (e.g., SyntaxError, NameError).",
+                "explanation": "If the user enters an expression that is not valid Python syntax or references undefined names, eval will raise an exception and crash the program because no error handling is present.",
+                "suggestion": "Wrap the call to calculate (or eval inside calculate) in a try/except block to catch and handle exceptions gracefully, providing user-friendly feedback."
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "08_off_by_one.py",
+        "Expected Bug": "Off-by-one logic error",
+        "Analysis Mode": "Static",
+        "Status": "Completed",
+        "Processing Time": 0.53,
+        "Total Findings": 1,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "type": "convention",
+                "module": "submitted_code",
+                "obj": "",
+                "line": 1,
+                "column": 0,
+                "endLine": null,
+                "endColumn": null,
+                "path": "submitted_code.py",
+                "symbol": "missing-module-docstring",
+                "message": "Missing module docstring",
+                "message-id": "C0114"
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "08_off_by_one.py",
+        "Expected Bug": "Off-by-one logic error",
+        "Analysis Mode": "AI",
+        "Status": "Completed",
+        "Processing Time": 0.8435,
+        "Total Findings": 1,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "line": 3,
+                "type": "Logic Error",
+                "severity": "Medium",
+                "message": "The function excludes the upper bound n from the sum.",
+                "explanation": "The range used is range(1, n), which iterates up to n\u20111. Therefore the result does not include n, contradicting the docstring that says \"through n inclusive\".",
+                "suggestion": "Change the range to range(1, n + 1) or use sum(range(1, n + 1)) to include n in the calculation."
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "08_off_by_one.py",
+        "Expected Bug": "Off-by-one logic error",
+        "Analysis Mode": "Hybrid",
+        "Status": "Completed",
+        "Processing Time": 1.6447,
+        "Total Findings": 2,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [
+            {
+                "source": "Pylint",
+                "line": 1,
+                "type": "convention",
+                "severity": "CONVENTION",
+                "message": "Missing module docstring",
+                "explanation": "Missing module docstring",
+                "suggestion": "Review Pylint warning: missing-module-docstring"
+            },
+            {
+                "source": "AI",
+                "line": 3,
+                "type": "Logic Error",
+                "severity": "High",
+                "message": "The function does not include n in the sum as described in the docstring.",
+                "explanation": "range(1, n) generates numbers from 1 up to n-1, so the value n itself is omitted, contradicting the \"inclusive\" specification.",
+                "suggestion": "Change the range to range(1, n+1) or use sum(range(n+1)) to include n in the calculation."
+            }
+        ],
+        "Errors": []
+    },
+    {
+        "Program": "09_correct_math.py",
+        "Expected Bug": "No bug",
+        "Analysis Mode": "Static",
+        "Status": "Completed",
+        "Processing Time": 0.6104,
+        "Total Findings": 0,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [],
+        "Errors": []
+    },
+    {
+        "Program": "09_correct_math.py",
+        "Expected Bug": "No bug",
+        "Analysis Mode": "AI",
+        "Status": "Completed",
+        "Processing Time": 0.4289,
+        "Total Findings": 0,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [],
+        "Errors": []
+    },
+    {
+        "Program": "09_correct_math.py",
+        "Expected Bug": "No bug",
+        "Analysis Mode": "Hybrid",
+        "Status": "Completed",
+        "Processing Time": 1.1419,
+        "Total Findings": 0,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [],
+        "Errors": []
+    },
+    {
+        "Program": "10_correct_average.py",
+        "Expected Bug": "No bug",
+        "Analysis Mode": "Static",
+        "Status": "Completed",
+        "Processing Time": 0.5494,
+        "Total Findings": 0,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [],
+        "Errors": []
+    },
+    {
+        "Program": "10_correct_average.py",
+        "Expected Bug": "No bug",
+        "Analysis Mode": "AI",
+        "Status": "Completed",
+        "Processing Time": 0.8145,
+        "Total Findings": 0,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [],
+        "Errors": []
+    },
+    {
+        "Program": "10_correct_average.py",
+        "Expected Bug": "No bug",
+        "Analysis Mode": "Hybrid",
+        "Status": "Completed",
+        "Processing Time": 1.1342,
+        "Total Findings": 0,
+        "Expected Bug Detected": "Pending Review",
+        "False Positive": "Pending Review",
+        "Explanation Quality": "Pending Review",
+        "Findings": [],
+        "Errors": []
+    }
+]
